@@ -1,4 +1,4 @@
-NABU NOTES  (version 5.0.2)
+NABU NOTES  (version 5.0.3)
 ===========================
 
 Say  "Nabu, record this"  and start talking.  ("Nabu" is said "naboo".)
@@ -11,6 +11,14 @@ NabuNotes.exe is a small home-made program that isn't "signed" (signing costs mo
 the first time you open it Windows may say "Windows protected your PC". Click "More info",
 then "Run anyway". Now and then an antivirus wrongly flags it too. That's a false alarm:
 all of Nabu's code is open to read on GitHub, and it never sends your writing anywhere.
+
+NEW IN VERSION 5.0.3
+--------------------
+- PDF export works for notes with very tall pictures. A picture taller than a page stopped
+  the PDF being made ("export failed"). Such pictures are now shrunk to fit one page in
+  exports (PDF and Word), keeping their shape. The note itself isn't changed.
+- A microphone that was unplugged (or dropped out) is found again when it comes back. Before,
+  Nabu could stay on "No microphone" until it was restarted.
 
 NEW IN VERSION 5.0.2
 --------------------

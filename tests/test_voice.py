@@ -155,4 +155,28 @@ else:
     check("noise filter on: the recording is cleaned; 'keep natural sound' keeps it as heard",
           len(bg) == 2 and bg[True] > 5 * bg[False], bg)
 
+# ------------------------------------------------------------ a microphone that went away is looked for afresh
+import sys, types
+class _FakeSD(types.ModuleType):
+    calls = []
+    def query_devices(self, *a):
+        d = {"name": "Mic", "max_input_channels": 1, "default_samplerate": 16000}
+        return d if a else [d]
+    def InputStream(self, **k): raise RuntimeError("A device ID has been used that is out of range")
+    def _terminate(self): self.calls.append("terminate")
+    def _initialize(self): self.calls.append("initialize")
+_real_sd = sys.modules.get("sounddevice")
+sys.modules["sounddevice"] = _FakeSD("sounddevice")
+_ev = []
+_eng = types.SimpleNamespace(_use_stream=True, cfg={"mic_device": 0, "mic_device_name": "Mic"}, stream=None, next_retry=0,
+                             state="idle", _callback=None, _emit=lambda n, **k: _ev.append(n),
+                             _set_state=lambda s: _ev.append(s))
+A.Engine._open_stream(_eng)
+check("when the microphone can't be opened, Windows' list of microphones is read again before the next try",
+      _FakeSD.calls == ["terminate", "initialize"] and _eng.next_retry > 0 and "nomic" in _ev, (_FakeSD.calls, _ev))
+if _real_sd is not None:
+    sys.modules["sounddevice"] = _real_sd
+else:
+    del sys.modules["sounddevice"]
+
 print("RESULT %d/%d passed" % (sum(OK), len(OK)))

@@ -229,6 +229,7 @@ SECTIONS = [
         ("b", "Export one note, several, or a whole folder. Each note can start on a new page with its name as a "
               "heading. Page numbers are optional."),
         ("b", "Word files carry their fonts, so they look right on other computers."),
+        ("b", "A picture taller than a page is shrunk to fit the page in PDF and Word files."),
         ("b", "Grey dates and “Play recording” links are left out unless you tick the option."),
         ("b", "Copying text into Word, email or Google Docs keeps formatting and pictures."),
         ("b", "Import documents (button in Unassigned or a folder, ⚙ menu, or drag files onto a list): Word, PDF, "

@@ -24,6 +24,7 @@ FORMATS = [("docx", "Word document (.docx)", "Opens in Microsoft Word, Google Do
            ("html", "Web page (.html) or plain text (.txt)", "A single page that opens in any browser, or bare text.")]
 PAGE_W_IN, MARGIN_IN = 8.5, 1.0
 TEXT_W_IN = PAGE_W_IN - 2 * MARGIN_IN
+MAX_PIC_H_IN = 8.3            # the tallest a picture may be on an exported page (9" of text, less room for spacing)
 FALLBACK_GLYPH_FONTS = ["Segoe UI Symbol", "Segoe UI Historic", "Segoe UI", "Cambria Math", "Arial Unicode MS",
                         "DejaVu Sans", "Noto Sans"]
 
@@ -112,6 +113,8 @@ def image_size_in(rel, w_css, h_css=None):
     h = h_css / 96.0 if h_css else w * h0 / float(w0)
     if w > TEXT_W_IN:                     # never wider than the page (shrinks evenly)
         h, w = h * TEXT_W_IN / w, TEXT_W_IN
+    if h > MAX_PIC_H_IN:                  # ... nor taller: a picture taller than the page stops a PDF being made
+        w, h = w * MAX_PIC_H_IN / h, MAX_PIC_H_IN
     return w, h
 
 

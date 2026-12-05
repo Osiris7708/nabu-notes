@@ -353,3 +353,21 @@ _links = [l for l in _re.findall(r'(?:src="|\]\()([^")#]+)', _md) if not l.start
 ok("README.md: every picture and file it links to exists", _links and all(os.path.exists(os.path.join(_root, l)) for l in _links), _links)
 ok("README.md: download link and the Windows warning", "releases/latest" in _md and "Run anyway" in _md)
 print("front page: all checks passed")
+
+# ---------------------------------------------------------------- pictures taller than a page (5.0.3)
+Image.new("RGB", (500, 1900), (40, 90, 160)).save(H + "/Images/tall.png")
+ok("a picture taller than the page is shrunk to fit, keeping its shape",
+   E.image_size_in("Images/tall.png", 480)[1] == E.MAX_PIC_H_IN and abs(E.image_size_in("Images/tall.png", 480)[0] - 8.3 * 500 / 1900) < 0.01)
+_tall = H + "/Notes/Book/Tall.nabu"
+_d = nd.empty_doc()
+_d["items"] = [{"i": "Images/tall.png", "w": 480, "g": []}, {"t": "\n", "g": []},
+               {"i": "Images/tall.png", "w": 480, "float": {"wrap": "square", "text": "largest", "x": 72, "y": 3}, "g": []},
+               {"t": "Words beside a very tall floating picture. " * 30 + "\n", "g": []}]
+nd.save_doc(_tall, _d)
+for _fmt in ("pdf", "docx"):
+    try:
+        _ok = os.path.getsize(E.export([_tall], _fmt, "out/tall." + _fmt, ctx, {})) > 1000
+    except Exception as _e:
+        _ok = repr(_e)
+    ok("a note with pictures taller than the page exports to %s" % _fmt, _ok is True, _ok)
+print("tall pictures: all checks passed")

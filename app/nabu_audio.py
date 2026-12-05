@@ -212,6 +212,11 @@ class Engine:
                 last_err = e
                 self.stream = None
         self.next_retry = time.time() + 5
+        try:                                    # the audio library reads Windows' list of microphones once only;
+            sd._terminate()                     # read it again, so a microphone that was unplugged and put back
+            sd._initialize()                    # (or moved to another place in the list) is found on the next try
+        except Exception:
+            log.exception("could not refresh the list of microphones")
         log.warning("cannot open microphone: %s", last_err)
         if self.state != "nomic":
             self._emit("error", message="Cannot open the microphone: %s" % last_err)

@@ -144,6 +144,7 @@ class App:
         self.cmd_editor = None
         self._tree_click = None       # the sidebar row pressed (opened when the button comes up)
         self.hotkeys = None
+        self.engine = None            # the recording engine, made in run()
         self.state = "idle"
         self.quitting = False
         self.told_tray = False
@@ -1228,7 +1229,7 @@ class App:
                       and self.root.focus_displayof() is not None)
         except Exception:
             on = False
-        if getattr(self, "engine", None) is not None:
+        if self.engine is not None:
             self.engine.note_open = on
 
     def show_home(self):
